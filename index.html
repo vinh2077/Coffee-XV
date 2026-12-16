@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quán Nhà</title>
+<meta name="theme-color" content="#0a1818">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<style>
+:root{--bg1:#e6f2ee;--bg2:#f8eee2;--ink:#11201b;--mute:#576b63;--glass:rgba(255,255,255,.5);--glass2:rgba(250,253,252,.72);--edge:rgba(255,255,255,.75);--shadow:0 8px 30px rgba(30,70,60,.13);--acc:#e8993e;--acc2:#f7cb74;--accink:#2b1800;--ok:#1f9d7a;--bad:#c0392b;--o1:#5fd9bd;--o2:#f6b86c;--o3:#f092b4;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg1:#0a1818;--bg2:#171b2c;--ink:#eef6f2;--mute:#9db2aa;--glass:rgba(255,255,255,.07);--glass2:rgba(16,28,28,.66);--edge:rgba(255,255,255,.14);--shadow:0 8px 30px rgba(0,0,0,.35);--ok:#5eead4;--bad:#ff8f84;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;color:var(--ink);min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;padding:env(safe-area-inset-top) 0 130px}
+.orbs{position:fixed;inset:0;overflow:hidden;z-index:-1}
+.orbs i{position:absolute;width:55vmax;height:55vmax;max-width:520px;max-height:520px;border-radius:50%;filter:blur(70px);opacity:.55}
+.orbs i:nth-child(1){background:var(--o1);top:-12%;left:-18%}
+.orbs i:nth-child(2){background:var(--o2);top:38%;right:-25%}
+.orbs i:nth-child(3){background:var(--o3);bottom:-18%;left:8%;opacity:.4}
+main{max-width:640px;margin:auto;padding:20px 16px}
+h1{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+h2{font-size:17px;font-weight:700;margin:24px 0 4px}
+.mute{color:var(--mute);font-size:14px}.bad{color:var(--bad)}
+button,input,select,.row,.tbl,.stat,.bars,.pill,.chip{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+button,input,select{font:inherit;color:inherit;min-height:46px;padding:10px 16px;border-radius:16px}
+button{cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .25s,box-shadow .25s}
+button:active{transform:scale(.94)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input::placeholder{color:var(--mute)}select option{color:#111}
+.main,.chip.sel,nav button.sel{background:linear-gradient(135deg,var(--acc2),var(--acc));color:var(--accink);border-color:transparent;font-weight:700}
+.main{box-shadow:0 6px 20px rgba(232,153,62,.35)}
+.pills{display:flex;gap:8px;margin-top:12px}
+.pill{padding:6px 14px;border-radius:99px;font-size:13px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:7px}.dot.b{background:var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{border-radius:99px;white-space:nowrap;min-height:38px;padding:6px 18px;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tbl{height:118px;border-radius:24px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;transition:.3s}
+.tbl b{font-size:17px}.tbl small{font-size:13px;color:var(--mute)}.amt{font-size:21px;font-weight:800}
+.tbl.busy{background:linear-gradient(145deg,rgba(247,203,116,.5),rgba(232,153,62,.2));border-color:rgba(247,203,116,.6)}
+.tbl.busy small{color:var(--ink)}
+.row{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-top:8px;border-radius:18px;box-shadow:none}
+.row>span{flex:1}.row b{min-width:24px;text-align:center}
+.step{display:flex;align-items:center;gap:4px}.step button{min-width:40px;min-height:40px;padding:0;border-radius:13px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}form input{flex:1;min-width:110px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat{border-radius:22px;padding:14px 16px}.stat b{display:block;font-size:22px;font-weight:800}
+.stat:first-child{grid-column:1/-1}.stat:first-child b{font-size:34px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:150px;margin-top:10px;padding:14px;border-radius:22px}
+.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.bar i{width:100%;background:linear-gradient(180deg,var(--acc2),var(--acc));border-radius:10px;min-height:4px;transition:height .6s cubic-bezier(.2,.9,.2,1)}
+.bar small{font-size:11px;color:var(--mute)}
+nav{position:fixed;z-index:10;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92%,430px);display:flex;gap:4px;padding:6px;border-radius:28px;background:var(--glass2);border:1px solid var(--edge);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding:6px 4px;border:0;border-radius:22px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:11.5px;color:var(--mute)}
+nav button.sel{color:var(--accink)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#shade{position:fixed;z-index:20;inset:0;background:rgba(5,15,12,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
+#sheet{position:fixed;z-index:21;left:0;right:0;bottom:0;max-width:640px;margin:auto;max-height:90%;overflow:auto;overscroll-behavior:contain;border-radius:32px 32px 0 0;padding:10px 16px calc(24px + env(safe-area-inset-bottom));background:var(--glass2);border:1px solid var(--edge);border-bottom:0;-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);transform:translateY(105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.2,1),visibility 0s .45s}
+.open #shade{opacity:1;pointer-events:auto}
+.open #sheet{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+#sheet .row:nth-child(2){background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 0 4px;margin:0;font-size:19px}
+.grab{display:block;width:42px;height:5px;border-radius:9px;background:var(--mute);opacity:.4;margin:4px auto 14px}
+.big{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:12px 0}
+.wide{width:100%;margin-top:6px}
+#lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(6,16,14,.45);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+#lock[hidden]{display:none}
+#lock .card{width:min(100%,380px);padding:26px;border-radius:30px;background:var(--glass2);border:1px solid var(--edge);box-shadow:var(--shadow)}
+#lock h1{font-size:26px}#lock form{margin-top:18px}#lock input{flex:1 1 100%}
+#toast{position:fixed;z-index:30;left:50%;bottom:100px;transform:translate(-50%,20px);padding:10px 20px;border-radius:99px;background:var(--glass2);border:1px solid var(--edge);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;pointer-events:none;transition:.35s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){button,input,select,.row,.tbl,.stat,.bars,.pill,.chip{background:var(--bg1)}nav,#sheet,#toast{background:var(--bg1)}}
+@media print{body>*:not(#sheet){display:none!important}#sheet{position:static;transform:none;visibility:visible;padding:0;background:#fff;color:#000;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}.noprint,.grab{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orbs"><i></i><i></i><i></i></div>
+<main id="view"></main>
+<div id="shade" data-a="close"></div>
+<section id="sheet"></section>
+<nav></nav>
+<div id="toast"></div>
+<div id="lock"><div class="card"><h1 id="lt">Đang kết nối...</h1><p class="mute" id="lm">Đang tìm ESP32.</p><form id="lf"><input id="lp" type="password" placeholder="Mật khẩu quản lý" autocomplete="current-password" hidden><button class="main wide" id="lb" hidden>Đăng nhập</button></form></div></div>
+<input type="file" id="imp" accept=".json" hidden>
+<script>
+const $=s=>document.querySelector(s);
+const money=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const opts=(l,sel)=>l.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('');
+
+// Lớp lưu dữ liệu: sau này đổi sang gọi API của ESP32 ở đây
+const KEY='quannha';
+const mk=(area,pre,n)=>Array.from({length:n},(_,i)=>({id:uid(),name:pre+' '+(i+1),area,items:{},at:0,note:''}));
+const cats0=['Cà phê','Trà & nước','Ăn vặt'];
+let db={shop:'Quán Nhà',areas:['Trong nhà','Sân vườn','Mang đi'],cats:cats0,
+ tables:[...mk('Trong nhà','Bàn',6),...mk('Sân vườn','Sân',4),...mk('Mang đi','Mang đi',3)],
+ menu:[['Cà phê đen',20000,0],['Cà phê sữa',25000,0],['Bạc xỉu',28000,0],['Trà đào',35000,1],['Nước cam',35000,1],['Sữa chua',25000,2],['Bánh flan',22000,2]].map(([name,price,c])=>({id:uid(),name,price,cat:cats0[c]})),
+ bills:[]};
+function fix(){db.tables.forEach(t=>{t.area||=db.areas[0];t.note||=''});db.menu.forEach(m=>m.cat||=db.cats[0])}
+// Chỉ mở bằng file trên máy tính thì chạy thử (lưu trên trình duyệt). Còn lại bắt buộc phải nối mạng ESP32.
+const DEMO=location.protocol==='file:';
+let tok=localStorage.getItem('qn_tok')||'',st,dirty=false,locked=true;
+if(DEMO)try{const d=JSON.parse(localStorage.getItem(KEY));if(d)db={...db,...d}}catch(e){}
+fix();
+function save(){
+ if(DEMO){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Không lưu được dữ liệu')}return}
+ dirty=true;clearTimeout(st);st=setTimeout(push,300);
+}
+async function api(path,body){
+ let r;try{r=await fetch(path,{method:body===undefined?'GET':'POST',headers:{'X-Token':tok},body,cache:'no-store'})}catch(e){lock('offline');throw e}
+ if(r.status===401){lock('login');throw 0}
+ if(!r.ok)throw 0;return r;
+}
+async function push(){if(DEMO)return;try{const d={...db};delete d.bills;await api('/api/db',JSON.stringify(d));dirty=false}catch(e){}}
+async function postBill(b){if(DEMO)return;try{await api('/api/bill',JSON.stringify(b))}catch(e){toast('Chưa lưu được hóa đơn lên ESP32')}}
+async function pull(withBills){
+ const d=await (await api('/api/db')).json();
+ let bills=db.bills;
+ if(withBills)bills=(await (await api('/api/bills')).text()).split('\n').filter(Boolean).map(x=>{try{return JSON.parse(x)}catch(e){return null}}).filter(Boolean);
+ const nd={...db,...d,bills},changed=JSON.stringify(nd)!==JSON.stringify(db);
+ db=nd;fix();if(!d.tables)save();return changed;
+}
+function lock(m){
+ locked=true;const off=m==='offline';
+ $('#lt').textContent=off?'Chưa kết nối mạng quản lý':'Đăng nhập quản lý';
+ $('#lm').textContent=off?'Hãy nối điện thoại vào Wi-Fi của quán (cùng mạng với ESP32) rồi bấm Thử lại.':'Nhập mật khẩu để dùng app.';
+ $('#lp').hidden=off;$('#lb').hidden=false;$('#lb').textContent=off?'Thử lại':'Đăng nhập';$('#lf').dataset.m=m;$('#lock').hidden=false;
+}
+async function start(){dirty=false;await pull(true);locked=false;$('#lock').hidden=true;render()}
+async function login(){
+ if($('#lf').dataset.m==='offline')return boot();
+ try{
+  const r=await fetch('/api/login',{method:'POST',body:$('#lp').value});
+  if(r.status===401){$('#lm').textContent='Sai mật khẩu.';return}
+  if(r.status===429){$('#lm').textContent='Thử sai nhiều lần, hãy đợi 30 giây.';return}
+  if(!r.ok)throw 0;
+  tok=(await r.text()).trim();localStorage.setItem('qn_tok',tok);$('#lp').value='';await start();
+ }catch(e){lock('offline')}
+}
+async function boot(){
+ if(DEMO){locked=false;$('#lock').hidden=true;render();return}
+ try{const c=new AbortController();setTimeout(()=>c.abort(),3000);await fetch('/api/ping',{cache:'no-store',signal:c.signal})}catch(e){return lock('offline')}
+ if(!tok)return lock('login');
+ try{await start()}catch(e){}
+}
+
+let tab='ban',af='',mc='',oc='',sh=null,pm='Tiền mặt',dsc={t:'p',v:0};
+const total=t=>Object.values(t.items).reduce((s,i)=>s+i.p*i.q,0);
+const tb=()=>sh&&db.tables.find(t=>t.id===sh.id);
+const btn=(a,text,id='',cls='')=>`<button type="button" class="${cls}" data-a="${a}" data-id="${esc(id)}">${text}</button>`;
+const chips=(list,act,sel)=>`<div class="chips">`+[['','Tất cả'],...list.map(x=>[x,x])].map(([v,n])=>btn(act,esc(n),v,'chip'+(v===sel?' sel':''))).join('')+`</div>`;
+const day=d=>new Date(d).toDateString();
+const fin=()=>{const s=total(tb());return s-(dsc.t==='p'?s*Math.min(dsc.v,100)/100:Math.min(dsc.v,s))};
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+
+function vBan(){
+ const ts=db.tables.filter(t=>!af||t.area===af),busy=db.tables.filter(t=>total(t)).length;
+ return `<h1>${esc(db.shop)}</h1><div class="pills"><span class="pill"><i class="dot b"></i>${busy} có khách</span><span class="pill"><i class="dot"></i>${db.tables.length-busy} trống</span></div>`+chips(db.areas,'af',af)+
+ `<div class="grid">`+ts.map(t=>{const s=total(t);return `<button class="tbl ${s?'busy':''}" data-a="open" data-id="${t.id}"><span><i class="dot ${s?'b':''}"></i><b>${esc(t.name)}</b></span>${s?`<span><span class="amt">${money(s)}</span><br><small>${Object.values(t.items).reduce((n,i)=>n+i.q,0)} món, ${Math.floor((Date.now()-t.at)/60000)} phút</small></span>`:'<small>Trống</small>'}</button>`}).join('')+`</div>`+
+ `<form id="addT"><input name="n" placeholder="Tên bàn mới" required><select name="a">${opts(db.areas,af)}</select><button class="main">Thêm bàn</button></form>`;
+}
+function vMenu(){
+ return `<h1>Thực đơn</h1>`+chips(db.cats,'mc',mc)+db.menu.filter(m=>!mc||m.cat===mc).map(m=>`<div class="row"><span>${esc(m.name)}<br><small class="mute">${money(m.price)}, ${esc(m.cat)}</small></span>${btn('delMenu','Xóa',m.id)}</div>`).join('')+
+ `<form id="addM"><input name="n" placeholder="Tên món" required><input name="p" type="number" min="0" step="1000" placeholder="Giá (đồng)" required><select name="c">${opts(db.cats,mc)}</select><button class="main">Thêm món</button></form>`;
+}
+function vThu(){
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
+ const sums=days.map(d=>db.bills.filter(b=>day(b.time)===day(d)).reduce((s,b)=>s+b.total,0)),mx=Math.max(...sums,1);
+ const today=db.bills.filter(b=>day(b.time)===day(Date.now())),sum=f=>today.filter(f).reduce((s,b)=>s+b.total,0);
+ const cnt={};today.forEach(b=>b.lines.forEach(l=>cnt[l.n]=(cnt[l.n]||0)+l.q));
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ return `<h1>Doanh thu</h1><div class="stats"><div class="stat"><small class="mute">Hôm nay</small><b>${money(sum(()=>1))}</b></div><div class="stat"><small class="mute">Số hóa đơn</small><b>${today.length}</b></div><div class="stat"><small class="mute">Tiền mặt</small><b>${money(sum(b=>b.pay!=='Chuyển khoản'))}</b></div><div class="stat"><small class="mute">Chuyển khoản</small><b>${money(sum(b=>b.pay==='Chuyển khoản'))}</b></div></div>`+
+ `<h2>7 ngày gần nhất</h2><div class="bars">`+sums.map((s,i)=>`<div class="bar" title="${money(s)}"><i style="height:${s/mx*85}%"></i><small>${days[i].getDate()}/${days[i].getMonth()+1}</small></div>`).join('')+`</div>`+
+ `<h2>Món bán chạy hôm nay</h2>`+(top.map(([n,q])=>`<div class="row"><span>${esc(n)}</span><b>${q}</b></div>`).join('')||'<p class="mute">Chưa bán món nào hôm nay.</p>')+
+ `<h2>Hóa đơn gần đây</h2>`+(db.bills.slice(-30).reverse().map(b=>`<button class="row" style="width:100%" data-a="bill" data-id="${b.time}"><span style="text-align:left">${esc(b.table)}<br><small class="mute">${new Date(b.time).toLocaleString('vi-VN')}</small></span><b>${money(b.total)}</b></button>`).join('')||'<p class="mute">Tính tiền một bàn để hóa đơn hiện ở đây.</p>');
+}
+function vSet(){
+ return `<h1>Cài đặt</h1><h2>Tên quán</h2><input id="shop" value="${esc(db.shop)}" style="width:100%"><h2>Dữ liệu</h2><p class="mute">Dữ liệu lưu trên ESP32. Hãy sao lưu và xuất hóa đơn thường xuyên.</p><form>${btn('exp','Sao lưu (JSON)')}${btn('imp','Khôi phục')}${btn('csv','Xuất hóa đơn (CSV)')}</form>${DEMO?'':`<h2>Tài khoản</h2><form>${btn('out','Đăng xuất')}</form>`}<h2>Xóa dữ liệu</h2><form>${btn('reset','Xóa tất cả và làm lại','','bad')}</form>`;
+}
+function vSheet(){
+ if(sh.k==='bill'){
+  const b=db.bills.find(b=>String(b.time)===sh.id);if(!b)return '';
+  return `<div class="row"><span><b>${esc(db.shop)}</b><br><small class="mute">${esc(b.table)}, ${new Date(b.time).toLocaleString('vi-VN')}</small></span>${btn('close','Đóng','','noprint')}</div>`+
+  b.lines.map(l=>`<div class="row"><span>${esc(l.n)} × ${l.q}</span><b>${money(l.p*l.q)}</b></div>`).join('')+
+  (b.disc?`<div class="row"><span>Tạm tính</span>${money(b.sub)}</div><div class="row"><span>Giảm giá</span>−${money(b.disc)}</div>`:'')+
+  `<p class="big">${money(b.total)}</p><p class="mute">${esc(b.pay||'Tiền mặt')}${b.note?'. Ghi chú: '+esc(b.note):''}</p><br>`+btn('print','In hóa đơn','','main noprint');
+ }
+ const t=tb();if(!t)return '';
+ if(sh.k==='pay')return `<div class="row"><span><b>Tính tiền ${esc(t.name)}</b></span>${btn('back','Quay lại')}</div><p class="mute" style="margin-top:12px">Tạm tính ${money(total(t))}</p>`+
+  `<form><select id="dt"><option value="p" ${dsc.t==='p'?'selected':''}>Giảm theo %</option><option value="d" ${dsc.t==='d'?'selected':''}>Giảm theo đồng</option></select><input id="dv" type="number" min="0" value="${dsc.v}"></form>`+
+  `<div class="chips">${['Tiền mặt','Chuyển khoản'].map(p=>btn('pm',p,p,'chip'+(p===pm?' sel':''))).join('')}</div><p class="big" id="fin">${money(fin())}</p>`+btn('confirm','Xác nhận thanh toán','','main');
+ const others=db.tables.filter(x=>x.id!==t.id&&!total(x));
+ return `<div class="row"><span><b>${esc(t.name)}</b></span>${btn('close','Đóng')}</div>`+chips(db.cats,'oc',oc)+
+ db.menu.filter(m=>!oc||m.cat===oc).map(m=>`<div class="row"><span>${esc(m.name)}<br><small class="mute">${money(m.price)}</small></span><span class="step">${t.items[m.id]?btn('minus','−',m.id)+'<b>'+t.items[m.id].q+'</b>':''}${btn('plus','+',m.id,'main')}</span></div>`).join('')+
+ Object.entries(t.items).filter(([id])=>!db.menu.some(m=>m.id===id)).map(([id,i])=>`<div class="row"><span>${esc(i.n)} (đã xóa khỏi thực đơn)</span>${btn('minus','−',id)}<b>${i.q}</b></div>`).join('')+
+ `<form><input data-f="note" placeholder="Ghi chú cho bàn (ít đá, mang đi...)" value="${esc(t.note)}"></form><p class="big">${money(total(t))}</p>`+
+ (total(t)?btn('save','Lưu và về danh sách bàn','','main wide')+`<form><select data-f="move"><option value="">Chuyển sang bàn...</option>${others.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>${btn('pay','Tính tiền ngay')}</form>`:`<p class="mute">Bấm + để gọi món.</p>`+btn('delT','Xóa bàn này'));
+}
+const IC={ban:'<path d="M3 10h18M5 10l1-5h12l1 5M6 10v9M18 10v9"/>',menu:'<path d="M6 3v7a3 3 0 0 0 6 0V3M9 3v18M17 3c-2.5 2-2.5 7 0 9v9"/>',thu:'<path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
+function render(){
+ $('#view').innerHTML={ban:vBan,menu:vMenu,thu:vThu,set:vSet}[tab]();
+ $('nav').innerHTML=[['ban','Bàn'],['menu','Thực đơn'],['thu','Doanh thu'],['set','Cài đặt']].map(([id,n])=>btn('tab',`<svg viewBox="0 0 24 24">${IC[id]}</svg><span>${n}</span>`,id,tab===id?'sel':'')).join('');
+ document.body.classList.toggle('open',!!sh);
+ if(sh)$('#sheet').innerHTML='<i class="grab"></i>'+vSheet();
+}
+// Hỏi lại trước khi làm việc không hoàn tác được
+function sure(b){if(b.dataset.ok)return true;b.dataset.ok=1;const o=b.textContent;b.textContent='Bấm lần nữa';setTimeout(()=>{delete b.dataset.ok;b.textContent=o},2500);return false}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const {a,id}=b.dataset,t=tb();
+ if(a==='tab')tab=id;
+ else if(a==='af')af=id;
+ else if(a==='mc')mc=id;
+ else if(a==='oc')oc=id;
+ else if(a==='open')sh={k:'order',id};
+ else if(a==='close')sh=null;
+ else if(a==='save'){toast('Đã lưu '+t.name);sh=null}
+ else if(a==='back')sh={k:'order',id:t.id};
+ else if(a==='bill')sh={k:'bill',id};
+ else if(a==='print')return window.print();
+ else if(a==='delMenu'){if(!sure(b))return;db.menu=db.menu.filter(m=>m.id!==id)}
+ else if(a==='delT'){if(!sure(b))return;db.tables=db.tables.filter(x=>x!==t);sh=null}
+ else if(a==='plus'){const m=db.menu.find(m=>m.id===id);if(!total(t))t.at=Date.now();(t.items[id]||={n:m.name,p:m.price,q:0}).q++}
+ else if(a==='minus'){if(--t.items[id].q<1)delete t.items[id]}
+ else if(a==='pay'){dsc={t:'p',v:0};pm='Tiền mặt';sh={k:'pay',id:t.id}}
+ else if(a==='pm')pm=id;
+ else if(a==='confirm'){
+  const sub=total(t),f=fin(),time=Date.now();
+  const bl={time,table:t.name,sub,disc:sub-f,total:f,pay:pm,note:t.note,lines:Object.values(t.items)};db.bills.push(bl);postBill(bl);
+  t.items={};t.note='';t.at=0;sh={k:'bill',id:String(time)};toast('Đã thanh toán '+money(f));
+ }
+ else if(a==='exp')return dl('quannha-backup.json',JSON.stringify(db),'application/json');
+ else if(a==='csv'){
+  const r=db.bills.map(b=>[new Date(b.time).toLocaleString('vi-VN'),'"'+b.table.replace(/"/g,'""')+'"',b.sub,b.disc,b.total,b.pay]);
+  return dl('hoadon.csv','\ufeffThời gian,Bàn,Tạm tính,Giảm,Tổng,Thanh toán\n'+r.map(x=>x.join(',')).join('\n'),'text/csv');
+ }
+ else if(a==='out'){tok='';localStorage.removeItem('qn_tok');lock('login');return}
+ else if(a==='imp')return $('#imp').click();
+ else if(a==='reset'){if(!sure(b))return;(DEMO?Promise.resolve(localStorage.removeItem(KEY)):api('/api/reset','x')).finally(()=>location.reload());return}
+ save();render();
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();if(e.target.id==='lf')return login();const f=e.target.elements;if(!f.n)return;const n=f.n.value.trim();if(!n)return;
+ if(e.target.id==='addT')db.tables.push({id:uid(),name:n,area:f.a.value||db.areas[0],items:{},at:0,note:''});
+ if(e.target.id==='addM')db.menu.push({id:uid(),name:n,price:+f.p.value,cat:f.c.value||db.cats[0]});
+ save();render();
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='dv'||el.id==='dt'){dsc={t:$('#dt').value,v:+$('#dv').value||0};$('#fin').textContent=money(fin())}
+ if(el.dataset.f==='note'){tb().note=el.value;save()}
+ if(el.id==='shop'){db.shop=el.value;save()}
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset.f==='move'&&el.value){
+  const t=tb(),to=db.tables.find(x=>x.id===el.value);
+  Object.assign(to,{items:t.items,at:t.at,note:t.note});t.items={};t.at=0;t.note='';sh={k:'order',id:to.id};
+  toast('Đã chuyển sang '+to.name);save();render();
+ }
+});
+$('#imp').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(s=>{const d=JSON.parse(s);if(!Array.isArray(d.tables)||!Array.isArray(d.menu))throw 0;db={...db,...d,bills:db.bills};fix();save();render();toast('Đã khôi phục dữ liệu')}).catch(()=>toast('File sao lưu không hợp lệ'));
+ e.target.value='';
+});
+setInterval(()=>{if(tab==='ban'&&!sh&&!locked)render()},30000);
+setInterval(async()=>{if(DEMO||locked||dirty||sh)return;try{if(await pull(tab==='thu')&&!/INPUT|SELECT/.test(document.activeElement.tagName))render()}catch(e){}},8000);
+boot();
+</script>
+</body>
+</html>
